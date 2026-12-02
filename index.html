@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蓝桥杯单片机零基础入门｜交互式课程导览</title>
+  <meta name="description" content="《蓝桥杯单片机零基础入门》交互式教学展示网站：从零看懂竞赛含金量、开发板结构、C语言开发工具与备赛路线。" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Top Program Banner -->
+  <div class="top-banner" role="banner">92陪跑计划--蓝桥杯（单片机）赛事指导</div>
+
+  <!-- Fixed Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#sec-01" class="navbar__brand">
+        <span class="navbar__logo-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+          </svg>
+        </span>
+        <span>蓝桥杯单片机零基础入门</span>
+      </a>
+
+      <nav class="navbar__links" aria-label="课程章节导航">
+        <a href="#sec-02" class="navbar__link" data-section="sec-02">单片机</a>
+        <a href="#sec-03" class="navbar__link" data-section="sec-03">竞赛价值</a>
+        <a href="#sec-04" class="navbar__link" data-section="sec-04">获奖比例</a>
+        <a href="#sec-05" class="navbar__link" data-section="sec-05">开发板</a>
+        <a href="#sec-06" class="navbar__link" data-section="sec-06">C语言</a>
+        <a href="#sec-07" class="navbar__link" data-section="sec-07">软件工具</a>
+        <a href="#sec-08" class="navbar__link" data-section="sec-08">烧录</a>
+        <a href="#sec-09" class="navbar__link" data-section="sec-09">赛制试卷</a>
+        <a href="#sec-10" class="navbar__link" data-section="sec-10">考场与4T</a>
+        <a href="#sec-11" class="navbar__link" data-section="sec-11">备赛路线</a>
+      </nav>
+
+      <div class="navbar__right">
+        <span class="navbar__progress-pill" id="navProgress">01 / 11</span>
+        <button class="navbar__toc-btn navbar__action-btn" id="toggleAnnotateBtn" type="button" aria-label="开启或关闭屏幕标注" title="屏幕标注工具">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span class="btn-label-sm">标注</span>
+        </button>
+        <button class="navbar__toc-btn navbar__action-btn" id="toggleFullscreenBtn" type="button" aria-label="进入全屏模式" title="进入全屏模式">
+          <span class="fs-icon-slot" style="display:inline-flex;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+          </span>
+          <span class="btn-label-sm">全屏</span>
+        </button>
+        <button class="navbar__toc-btn" id="openTocBtn" type="button" aria-label="打开课程目录">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>目录</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-side Vertical Progress Dots -->
+  <aside class="side-progress" id="sideProgress" aria-label="阅读进度指示器"></aside>
+
+  <!-- TOC Drawer -->
+  <div class="toc-drawer" id="tocDrawer" aria-hidden="true">
+    <div class="toc-drawer__panel">
+      <div class="toc-drawer__header">
+        <strong>课程章节目录（11节）</strong>
+        <button id="closeTocBtn" type="button" aria-label="关闭目录" style="font-size:1.25rem;padding:4px 8px;">✕</button>
+      </div>
+      <div class="toc-drawer__list" id="tocDrawerList"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         SECTION 01｜封面
+         =================================================================== -->
+    <section id="sec-01" class="section section--dark hero bg-grid-dark" data-theme="dark">
+      <div class="hero__ambient">
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+        <svg class="hero__circuit-svg" viewBox="0 0 1440 800" fill="none" preserveAspectRatio="xMidYMid slice">
+          <path class="hero__flow-line" d="M-40 240 H340 L410 310 H720" stroke="#2997FF" stroke-width="1.4" />
+          <path class="hero__flow-line" d="M1480 280 H1080 L1000 350 H720" stroke="#64D2FF" stroke-width="1.4" />
+          <path class="hero__flow-line" d="M120 620 H460 L530 520 H910 L980 600 H1340" stroke="#8E6CFF" stroke-width="1.2" />
+          <rect x="650" y="330" width="140" height="140" rx="22" stroke="rgba(100,210,255,0.45)" stroke-width="1.5" fill="rgba(41,151,255,0.06)" />
+          <circle cx="720" cy="400" r="36" stroke="rgba(100,210,255,0.4)" stroke-width="1.2" />
+        </svg>
+      </div>
+
+      <div class="container hero__content">
+        <div class="hero__badge reveal">
+          <span>蓝桥杯全国软件和信息技术专业人才大赛 · 单片机设计与开发</span>
+        </div>
+        <h1 class="hero__title reveal reveal-delay-1">
+          蓝桥杯单片机<br />
+          <span class="text-gradient-blue">零基础入门</span>
+        </h1>
+        <p class="hero__subtitle reveal reveal-delay-2">
+          从零看懂竞赛含金量、C语言开发工具与备赛路线
+        </p>
+        <div class="hero__actions reveal reveal-delay-3">
+          <a href="#sec-02" class="btn-primary">开始探索课程大纲</a>
+          <a href="#sec-11" class="btn-ghost">查看全年备赛时间线</a>
+        </div>
+      </div>
+
+      <a href="#sec-02" class="hero__scroll-cue" aria-label="向下滚动">
+        <span>向下滚动</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02｜什么是单片机？
+         =================================================================== -->
+    <section id="sec-02" class="section section--gray" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 02 · 核心概念 <span class="section-eyebrow__en">/ MICROCONTROLLER</span></span>
+          <h2 class="section-title">什么是单片机？</h2>
+          <p class="section-lead">
+            单片机就是藏在各种电器内部的一颗<strong>微型自动控制芯片</strong>，写入C语言程序后就能按照指令控制设备。
+          </p>
+        </div>
+
+        <!-- Dynamic 3-step Flow -->
+        <div class="mcu-pipeline reveal">
+          <div class="mcu-pipeline__node">
+            <div class="mcu-pipeline__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </div>
+            <div>
+              <strong>感知信息</strong>
+              <p style="font-size:0.875rem;color:var(--text-light-secondary);">通过按键或传感器输入信号</p>
+            </div>
+          </div>
+          <div class="mcu-pipeline__arrow" aria-hidden="true">→</div>
+          <div class="mcu-pipeline__node">
+            <div class="mcu-pipeline__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M9 9h6v6H9z" />
+              </svg>
+            </div>
+            <div>
+              <strong>程序判断</strong>
+              <p style="font-size:0.875rem;color:var(--text-light-secondary);">单片机运行C语言逻辑运算</p>
+            </div>
+          </div>
+          <div class="mcu-pipeline__arrow" aria-hidden="true">→</div>
+          <div class="mcu-pipeline__node">
+            <div class="mcu-pipeline__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <div>
+              <strong>控制设备</strong>
+              <p style="font-size:0.875rem;color:var(--text-light-secondary);">驱动显示、电机、声光报警</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Interactive Cases (Alternating Editorial Showcase) -->
+        <div class="cases-editorial">
+          <article class="case-row reveal" data-case>
+            <div class="case-row__media">
+              <img src="assets/case-washer.jpg" alt="全自动洗衣机控制示意" loading="lazy" />
+            </div>
+            <div class="case-row__body">
+              <span class="case-card__tag">CASE 01 · 家用电器控制</span>
+              <h3 class="case-card__title">全自动洗衣机</h3>
+              <p class="case-card__summary">接收指令 → 程序判断 → 控制进水、电机和蜂鸣提示。</p>
+              <button class="case-card__toggle" type="button" aria-expanded="false">
+                <span>展开完整工作过程</span>
+                <span class="toggle-arrow">↓</span>
+              </button>
+              <div class="case-card__details">
+                <div class="case-card__details-inner">
+                  <div class="case-trace">
+                    <div class="case-trace__step"><span class="case-trace__badge">感知信息</span><span>检测用户选择的洗涤模式与水位传感器信号。</span></div>
+                    <div class="case-trace__step"><span class="case-trace__badge">程序判断</span><span>C程序判断当前水位是否达标、洗涤倒计时是否结束。</span></div>
+                    <div class="case-trace__step"><span class="case-trace__badge">控制设备</span><span>依次控制进水阀、正反转电机运转，完成后驱动蜂鸣器提示。</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-row case-row--reverse reveal" data-case>
+            <div class="case-row__media">
+              <img src="assets/case-radar.jpg" alt="汽车倒车雷达测距示意" loading="lazy" />
+            </div>
+            <div class="case-row__body">
+              <span class="case-card__tag">CASE 02 · 车载电子测距</span>
+              <h3 class="case-card__title">汽车倒车雷达</h3>
+              <p class="case-card__summary">采集距离 → 判断距离是否过近 → 显示数字并报警。</p>
+              <button class="case-card__toggle" type="button" aria-expanded="false">
+                <span>展开完整工作过程</span>
+                <span class="toggle-arrow">↓</span>
+              </button>
+              <div class="case-card__details">
+                <div class="case-card__details-inner">
+                  <div class="case-trace">
+                    <div class="case-trace__step"><span class="case-trace__badge">感知信息</span><span>超声波探头采集车尾与障碍物之间的实时距离。</span></div>
+                    <div class="case-trace__step"><span class="case-trace__badge">程序判断</span><span>将实测距离与安全阈值对比，判断是否进入危险区。</span></div>
+                    <div class="case-trace__step"><span class="case-trace__badge">控制设备</span><span>在屏幕上刷新距离数字，距离过近时加快蜂鸣器报警频率。</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-row reveal" data-case>
+            <div class="case-row__media">
+              <img src="assets/case-ac.jpg" alt="智能恒温空调温控示意" loading="lazy" />
+            </div>
+            <div class="case-row__body">
+              <span class="case-card__tag">CASE 03 · 智能闭环温控</span>
+              <h3 class="case-card__title">智能恒温空调</h3>
+              <p class="case-card__summary">采集温度 → 判断是否超过设定值 → 控制制冷系统。</p>
+              <button class="case-card__toggle" type="button" aria-expanded="false">
+                <span>展开完整工作过程</span>
+                <span class="toggle-arrow">↓</span>
+              </button>
+              <div class="case-card__details">
+                <div class="case-card__details-inner">
+                  <div class="case-trace">
+                    <div class="case-trace__step"><span class="case-trace__badge">感知信息</span><span>温度传感器持续采集当前室内环境温度。</span></div>
+                    <div class="case-trace__step"><span class="case-trace__badge">程序判断</span><span>比较实际温度与用户设定温度，计算温差区间。</span></div>
+                    <div class="case-trace__step"><span class="case-trace__badge">控制设备</span><span>温度过高时吸合继电器启动制冷压缩机，达标后维持恒温。</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03｜为什么参加蓝桥杯？
+         =================================================================== -->
+    <section id="sec-03" class="section section--light" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 03 · 竞赛认可度与推免政策 <span class="section-eyebrow__en">/ POLICY &amp; VALUE</span></span>
+          <h2 class="section-title">为什么参加蓝桥杯？</h2>
+          <p class="section-lead">
+            蓝桥杯属于<strong>曲阜师范大学工学院国家级高水平学科竞赛 A2 类</strong>。与普通类 A2 竞赛相比，其在推免发展性综合评价中的加分力度具有显著区分度。
+          </p>
+        </div>
+
+        <!-- High-level A2 vs Regular A2 Comparison -->
+        <div class="a2-compare reveal">
+          <!-- Left: High-Level A2 (Lanqiao Cup) -->
+          <article class="a2-card a2-card--high">
+            <div>
+              <span class="a2-card__pill">高水平 A2 类竞赛 · 蓝桥杯</span>
+              <div class="a2-score-row">
+                <span class="a2-big-num text-gradient-blue" data-count-to="100">100</span>
+                <span class="a2-score-label">分</span>
+              </div>
+              <p class="a2-sub-caption"><strong>发展性综合评价单项满分</strong>（符合当年推免细则规定条件下适用）</p>
+
+              <div class="a2-rank-list">
+                <div class="a2-rank-item">
+                  <div class="a2-rank-item__en">NATIONAL 1ST PRIZE</div>
+                  <div class="a2-rank-item__title">国家级一等奖</div>
+                  <p class="a2-rank-item__desc"><strong>前两位</strong>获奖者按 100 分满分计</p>
+                </div>
+                <div class="a2-rank-item">
+                  <div class="a2-rank-item__en">NATIONAL 2ND PRIZE</div>
+                  <div class="a2-rank-item__title">国家级二等奖</div>
+                  <p class="a2-rank-item__desc"><strong>第一位</strong>获奖者按 100 分满分计</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:0.85rem;color:#93b4dc;border-top:1px solid rgba(255,255,255,0.12);padding-top:14px;">
+              曲阜师范大学工学院国家级高水平学科竞赛 A2 类认定赛事
+            </div>
+          </article>
+
+          <!-- Center Divider -->
+          <div class="a2-divider" aria-hidden="true">
+            <span class="a2-divider__vs">VS</span>
+          </div>
+
+          <!-- Right: Regular A2 Competitions -->
+          <article class="a2-card a2-card--regular">
+            <div>
+              <span class="a2-card__pill">其他普通类 A2 竞赛</span>
+              <h3 style="font-size:1.35rem;font-weight:700;margin-bottom:4px;">常规 A2 竞赛计分标准</h3>
+              <p style="font-size:0.9rem;color:var(--text-light-secondary);">与高水平 A2 类存在明显政策分值梯度</p>
+
+              <div class="a2-regular-list">
+                <div class="a2-regular-item">
+                  <div>
+                    <div style="font-size:0.75rem;color:#64748b;font-weight:600;">普通类 A2</div>
+                    <strong style="font-size:1.1rem;">国家级一等奖</strong>
+                  </div>
+                  <div>
+                    <span class="a2-regular-item__score" data-count-to="15">15</span><span class="a2-regular-item__unit">分</span>
+                  </div>
+                </div>
+                <div class="a2-regular-item">
+                  <div>
+                    <div style="font-size:0.75rem;color:#64748b;font-weight:600;">普通类 A2</div>
+                    <strong style="font-size:1.1rem;">国家级二等奖</strong>
+                  </div>
+                  <div>
+                    <span class="a2-regular-item__score" data-count-to="10">10</span><span class="a2-regular-item__unit">分</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="a2-gap-meter">
+              <div style="font-size:0.78rem;font-weight:600;color:var(--text-light-secondary);">发展性综合评价分值直观对照</div>
+              <div class="a2-gap-meter__row">
+                <span style="width:76px;font-weight:700;color:var(--accent-blue);">蓝桥杯A2</span>
+                <div class="a2-gap-meter__track"><div class="a2-gap-meter__fill-high"></div></div>
+                <strong style="width:42px;text-align:right;color:var(--accent-blue);">100分</strong>
+              </div>
+              <div class="a2-gap-meter__row">
+                <span style="width:76px;color:#475569;">普通A2国一</span>
+                <div class="a2-gap-meter__track"><div class="a2-gap-meter__fill-reg1"></div></div>
+                <span style="width:42px;text-align:right;color:#475569;">15分</span>
+              </div>
+              <div class="a2-gap-meter__row">
+                <span style="width:76px;color:#64748b;">普通A2国二</span>
+                <div class="a2-gap-meter__track"><div class="a2-gap-meter__fill-reg2"></div></div>
+                <span style="width:42px;text-align:right;color:#64748b;">10分</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice-box notice-box--amber reveal">
+          <strong>重要说明：</strong>“100分”是指<strong>发展性综合评价单项满分</strong>，不是推免综合成绩100分；不可将蓝桥杯高水平 A2 类与其他普通类 A2 竞赛计分标准混为一谈。具体认定条件、排名要求与分值细则，请以当年学校及学院正式发布的推免文件为准。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 04｜蓝桥杯获奖比例
+         =================================================================== -->
+    <section id="sec-04" class="section section--ice" data-theme="light">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">SECTION 04 · 晋级与评奖机制 <span class="section-eyebrow__en">/ AWARD RATIOS</span></span>
+          <h2 class="section-title">蓝桥杯获奖比例</h2>
+          <p class="section-lead">
+            竞赛分为<strong>省级赛</strong>与<strong>全国总决赛</strong>两个阶段，层级分明，省赛一等奖晋级国赛。
+          </p>
+        </div>
+
+        <div class="ratios-grid" id="ratiosSection">
+          <!-- Provincial -->
+          <div class="ratio-panel reveal">
+            <div class="ratio-panel__header">
+              <h3 class="ratio-panel__title">省级赛（省赛）</h3>
+              <span class="ratio-panel__cap">总比例不超过 50%</span>
+            </div>
+            <div class="ratio-kpi">
+              <div class="ratio-kpi__ring">
+                <svg viewBox="0 0 68 68" width="68" height="68">
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#e2e8f0" stroke-width="6" />
+                  <circle class="ratio-kpi__arc" data-ring-offset="158.34" cx="34" cy="34" r="28" fill="none" stroke="#0071E3" stroke-width="6" stroke-dasharray="175.93" stroke-dashoffset="175.93" stroke-linecap="round" transform="rotate(-90 34 34)" />
+                </svg>
+                <span class="ratio-kpi__ring-text">10%</span>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--accent-blue);">晋级关键门槛</div>
+                <strong style="font-size:1.15rem;">省赛一等奖：<span class="hl-underline">10%</span></strong>
+                <p style="font-size:0.84rem;color:var(--text-light-secondary);">省赛一等奖获得者晋级全国总决赛</p>
+              </div>
+            </div>
+            <div class="ratio-bars">
+              <div>
+                <div class="ratio-bar__meta"><span>省级一等奖（晋级国赛）</span><strong>10%</strong></div>
+                <div class="ratio-bar__track"><div class="ratio-bar__fill" data-width="10%"></div></div>
+              </div>
+              <div>
+                <div class="ratio-bar__meta"><span>省级二等奖</span><strong>15%</strong></div>
+                <div class="ratio-bar__track"><div class="ratio-bar__fill ratio-bar__fill--2" data-width="15%"></div></div>
+              </div>
+              <div>
+                <div class="ratio-bar__meta"><span>省级三等奖</span><strong>25%</strong></div>
+                <div class="ratio-bar__track"><div class="ratio-bar__fill ratio-bar__fill--3" data-width="25%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Promotion Bridge -->
+          <div class="ratio-bridge reveal reveal-delay-1">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" stroke="#0071E3" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 4" />
+              <path d="M16 24h16m0 0l-5-5m5 5l-5 5" stroke="#0071E3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="ratio-bridge__pill">省赛一等奖<br />晋级国赛</span>
+          </div>
+
+          <!-- National -->
+          <div class="ratio-panel reveal reveal-delay-2">
+            <div class="ratio-panel__header">
+              <h3 class="ratio-panel__title">全国总决赛（国赛）</h3>
+              <span class="ratio-panel__cap">总比例不超过 75%</span>
+            </div>
+            <div class="ratio-kpi">
+              <div class="ratio-kpi__ring">
+                <svg viewBox="0 0 68 68" width="68" height="68">
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#e2e8f0" stroke-width="6" />
+                  <circle class="ratio-kpi__arc" data-ring-offset="158.34" cx="34" cy="34" r="28" fill="none" stroke="#2997FF" stroke-width="6" stroke-dasharray="175.93" stroke-dashoffset="175.93" stroke-linecap="round" transform="rotate(-90 34 34)" />
+                </svg>
+                <span class="ratio-kpi__ring-text">10%</span>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--accent-blue);">最高奖项梯队</div>
+                <strong style="font-size:1.15rem;">国赛一等奖：<span class="hl-underline">10%</span></strong>
+                <p style="font-size:0.84rem;color:var(--text-light-secondary);">与国二前位共同对应高水平 A2 政策</p>
+              </div>
+            </div>
+            <div class="ratio-bars">
+              <div>
+                <div class="ratio-bar__meta"><span>国家级一等奖</span><strong>10%</strong></div>
+                <div class="ratio-bar__track"><div class="ratio-bar__fill" data-width="10%"></div></div>
+              </div>
+              <div>
+                <div class="ratio-bar__meta"><span>国家级二等奖</span><strong>25%</strong></div>
+                <div class="ratio-bar__track"><div class="ratio-bar__fill ratio-bar__fill--2" data-width="25%"></div></div>
+              </div>
+              <div>
+                <div class="ratio-bar__meta"><span>国家级三等奖</span><strong>40%</strong></div>
+                <div class="ratio-bar__track"><div class="ratio-bar__fill ratio-bar__fill--3" data-width="40%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice-box reveal" style="margin-top: 28px;">
+          <strong>章程提示：</strong>以上比例为蓝桥杯官方章程中的<strong>原则性评奖比例</strong>，并非保证名额；参赛选手必须达到当届最低获奖分数线方可获奖。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 05｜认识竞赛开发板
+         =================================================================== -->
+    <section id="sec-05" class="section section--light bg-grid-light" data-theme="light">
+      <div class="container container--wide">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 05 · 硬件平台 <span class="section-eyebrow__en">/ HARDWARE ARCHITECTURE</span></span>
+          <h2 class="section-title">认识竞赛开发板</h2>
+          <p class="section-lead">
+            往届常见主控芯片为 <strong>IAP15F2K61S2</strong>，历史及往届常用平台包括 <strong>CT107D</strong> 与 <strong>四梯单片机竞赛实训平台</strong>。
+          </p>
+        </div>
+      </div>
+
+      <!-- Full-Width Hero Hardware Stage -->
+      <div class="board-hero-wrap">
+        <div class="board-stage reveal" id="boardStage">
+          <div class="board-stage__top">
+            <span>全屏硬件视图 · 悬停查看模块名称与指示线 · 点击锁定下方详情</span>
+            <span class="board-stage__disclaimer">CT107D 参考结构示意图（非官方实物照片）</span>
+          </div>
+
+          <div class="board-pcb-wrap" id="boardPcbWrap">
+            <div class="pcb-hover-tag" id="pcbHoverTag">IAP15F2K61S2</div>
+            <svg class="board-svg" viewBox="0 0 700 440" id="boardSvg" role="img" aria-label="CT107D 单片机开发板参考结构示意图">
+              <defs>
+                <linearGradient id="pcbGreen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f653e" />
+                  <stop offset="48%" stop-color="#094a2d" />
+                  <stop offset="100%" stop-color="#063420" />
+                </linearGradient>
+                <linearGradient id="icBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2e3440" />
+                  <stop offset="100%" stop-color="#141820" />
+                </linearGradient>
+                <linearGradient id="goldPad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f6d365" />
+                  <stop offset="100%" stop-color="#c99738" />
+                </linearGradient>
+                <filter id="compShadow" x="-15%" y="-15%" width="135%" height="140%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.48" />
+                </filter>
+              </defs>
+
+              <!-- PCB Substrate -->
+              <rect x="18" y="18" width="664" height="404" rx="14" fill="url(#pcbGreen)" stroke="#1b8e5a" stroke-width="2" />
+              <rect x="24" y="24" width="652" height="392" rx="10" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="4 4" />
+
+              <!-- 4 Gold Corner Mounting Holes -->
+              <g fill="url(#goldPad)">
+                <circle cx="36" cy="36" r="9" /><circle cx="664" cy="36" r="9" />
+                <circle cx="36" cy="404" r="9" /><circle cx="664" cy="404" r="9" />
+              </g>
+              <g fill="#090e17">
+                <circle cx="36" cy="36" r="4.5" /><circle cx="664" cy="36" r="4.5" />
+                <circle cx="36" cy="404" r="4.5" /><circle cx="664" cy="404" r="4.5" />
+              </g>
+
+              <!-- USB-B / Power Connector & Toggle Switch (Left Top Edge) -->
+              <rect x="10" y="64" width="28" height="36" rx="3" fill="#cfd6df" stroke="#8a94a6" stroke-width="1.2" filter="url(#compShadow)" />
+              <rect x="13" y="70" width="16" height="24" rx="2" fill="#4b5563" />
+              <text x="41" y="74" fill="rgba(255,255,255,0.65)" font-size="6.5" font-family="monospace">USB</text>
+              <rect x="14" y="108" width="20" height="16" rx="2" fill="#1e293b" stroke="#64748b" />
+              <circle cx="24" cy="116" r="3.5" fill="#94a3b8" />
+
+              <!-- Top Edge Gold Pin Headers (J13 / P0 Bus Silkscreen) -->
+              <g>
+                <rect x="488" y="27" width="84" height="12" rx="2" fill="#141820" stroke="#475569" stroke-width="0.8" />
+                <g fill="url(#goldPad)">
+                  <rect x="494" y="30" width="4" height="6" /><rect x="504" y="30" width="4" height="6" />
+                  <rect x="514" y="30" width="4" height="6" /><rect x="524" y="30" width="4" height="6" />
+                  <rect x="534" y="30" width="4" height="6" /><rect x="544" y="30" width="4" height="6" />
+                  <rect x="554" y="30" width="4" height="6" /><rect x="564" y="30" width="4" height="6" />
+                </g>
+                <text x="580" y="36" fill="rgba(255,255,255,0.65)" font-size="7" font-family="monospace">J13</text>
+              </g>
+
+              <!-- PCB Copper Traces & Vias -->
+              <g stroke="#1b8855" stroke-width="2" fill="none" opacity="0.9">
+                <path d="M208 84 H268 M208 156 H268 M208 228 H268 M244 330 H268" />
+                <path d="M347 120 V156 M347 268 V298" />
+                <path d="M426 184 H500 M426 232 H462 V310 H500" />
+                <path d="M466 84 H500" />
+                <path d="M298 156 L298 134 L250 134 L250 84" />
+                <path d="M402 268 L402 284 L454 284" />
+                <path d="M120 110 V128 M120 184 V198 M120 264 V278" />
+              </g>
+              <g fill="#f6d365" opacity="0.85">
+                <circle cx="242" cy="84" r="2.4" /><circle cx="242" cy="156" r="2.4" /><circle cx="242" cy="228" r="2.4" />
+                <circle cx="462" cy="184" r="2.4" /><circle cx="462" cy="232" r="2.4" /><circle cx="462" cy="310" r="2.4" />
+                <circle cx="347" cy="138" r="2.4" /><circle cx="347" cy="284" r="2.4" />
+              </g>
+
+              <!-- Auxiliary Support ICs (74HC138 / 74HC573 Latches, Crystal & Decoupling Caps) -->
+              <g opacity="0.95">
+                <rect x="224" y="168" width="26" height="58" rx="3" fill="#1e2430" stroke="#64748b" stroke-width="1" />
+                <text x="237" y="200" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-family="monospace" transform="rotate(-90 237 200)">74HC573</text>
+                <rect x="444" y="156" width="24" height="54" rx="3" fill="#1e2430" stroke="#64748b" stroke-width="1" />
+                <text x="456" y="185" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-family="monospace" transform="rotate(-90 456 185)">74HC138</text>
+                <!-- 12MHz Crystal & Caps -->
+                <rect x="278" y="274" width="42" height="14" rx="6" fill="#e2e8f0" stroke="#64748b" />
+                <text x="299" y="284" text-anchor="middle" fill="#1e293b" font-size="6.8" font-weight="700" font-family="monospace">12.000M</text>
+                <rect x="330" y="276" width="10" height="8" rx="2" fill="#d97706" /><rect x="345" y="276" width="10" height="8" rx="2" fill="#d97706" />
+                <!-- J5 Keypad Jumper Header -->
+                <rect x="246" y="380" width="14" height="24" rx="2" fill="#141820" stroke="#475569" stroke-width="0.8" />
+                <circle cx="253" cy="386" r="2" fill="url(#goldPad)" /><circle cx="253" cy="393" r="2" fill="url(#goldPad)" /><circle cx="253" cy="400" r="2" fill="url(#goldPad)" />
+                <text x="253" y="375" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="6.5" font-family="monospace">J5</text>
+              </g>
+
+              <!-- Silkscreen Board Identifier -->
+              <text x="58" y="40" fill="rgba(255,255,255,0.82)" font-size="10.5" font-family="monospace" font-weight="700">CT107D REFERENCE SCHEMATIC · IAP15F2K61S2</text>
+
+              <!-- Dynamic Leader Line & Hardware Hotspots injected by JS -->
+              <g id="boardHotspots"></g>
+              <g id="boardLeaderLine" pointer-events="none"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dock Below Full-Screen PCB: Active Inspector + Quick Matrix -->
+      <div class="container container--wide">
+        <div class="board-dock">
+          <div class="board-inspector reveal">
+            <div class="board-chips" id="boardChips"></div>
+            <div class="board-inspector__active" id="boardDetailBox" style="margin-bottom:0;">
+              <div class="board-lock-row">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--accent-blue);" id="boardDetailCat">主控芯片</span>
+                <span class="board-lock-badge" id="boardLockBadge">悬停预览中 · 点击模块可锁定</span>
+              </div>
+              <h3 style="font-size:1.45rem;margin:4px 0 8px;" id="boardDetailTitle">IAP15F2K61S2</h3>
+              <p style="font-size:0.95rem;color:var(--text-light-secondary);" id="boardDetailDesc"></p>
+            </div>
+          </div>
+
+          <div class="board-matrix-card reveal reveal-delay-1">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--accent-blue);margin-bottom:12px;">常见硬件模块速查矩阵（点击可锁定）</div>
+            <div class="module-table-grid" id="boardTableBody" role="list" aria-label="常见硬件模块速查表"></div>
+          </div>
+        </div>
+
+        <div class="notice-box notice-box--amber reveal" style="margin-top: 24px;">
+          <strong>平台说明：</strong>不同届次的竞赛硬件平台可能发生变化，CT107D 仅为往届历史参考平台，不能作为第十八届唯一指定开发板；本图示为结构示意图（非官方实物照片），具体硬件型号请以当届官方正式竞赛文件为准。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 06｜编程用什么语言？
+         =================================================================== -->
+    <section id="sec-06" class="section section--dark-alt section--sec06-enhanced bg-grid-dark" data-theme="dark">
+      <div class="sec06-ambient" aria-hidden="true">
+        <div class="sec06-ambient__glow sec06-ambient__glow--1"></div>
+        <div class="sec06-ambient__glow sec06-ambient__glow--2"></div>
+      </div>
+
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 06 · 编程语言与语法范围 <span class="section-eyebrow__en">/ EMBEDDED C</span></span>
+          <h2 class="section-title">编程用什么语言？</h2>
+          <p class="section-lead">
+            比赛统一使用 <strong>C 语言</strong>进行单片机程序开发。与通用 C 语言课程及算法竞赛相比，单片机开发主要考察基础语法在硬件控制中的实际应用，涉及的语法范围更加聚焦。
+          </p>
+        </div>
+
+        <!-- Module 1: High-Contrast Syntax Scope Comparison (Left vs Right) -->
+        <div class="syntax-scope-grid reveal">
+          <div class="syntax-scope-card syntax-scope-card--excluded" data-spotlight>
+            <div class="syntax-scope-card__top">
+              <span class="syntax-scope-card__badge">不涉及内容</span>
+              <span class="syntax-scope-card__tag-en">OUT OF SCOPE</span>
+            </div>
+            <h3 class="syntax-scope-card__title">通用 C 语言与算法课内容（本赛道不涉及）</h3>
+            <ul class="syntax-scope-list">
+              <li>
+                <span class="syntax-scope-icon syntax-scope-icon--mute" aria-hidden="true">✕</span>
+                <span>多级指针、函数指针与复杂指针运算</span>
+              </li>
+              <li>
+                <span class="syntax-scope-icon syntax-scope-icon--mute" aria-hidden="true">✕</span>
+                <span>动态内存分配（<code>malloc</code>）、链表、树等数据结构</span>
+              </li>
+              <li>
+                <span class="syntax-scope-icon syntax-scope-icon--mute" aria-hidden="true">✕</span>
+                <span>递归、动态规划及复杂排序搜索算法</span>
+              </li>
+              <li>
+                <span class="syntax-scope-icon syntax-scope-icon--mute" aria-hidden="true">✕</span>
+                <span>文件读写（<code>fopen</code>）与复杂字符串处理</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="syntax-scope-card syntax-scope-card--included" data-spotlight>
+            <div class="syntax-scope-card__top">
+              <span class="syntax-scope-card__badge syntax-scope-card__badge--blue">核心使用范围</span>
+              <span class="syntax-scope-card__tag-en">CORE SYNTAX</span>
+            </div>
+            <h3 class="syntax-scope-card__title">蓝桥杯单片机开发（实际使用的核心语法）</h3>
+            <ul class="syntax-scope-list">
+              <li class="syntax-focus-item" data-syntax-focus="var">
+                <span class="syntax-scope-icon syntax-scope-icon--ok" aria-hidden="true">✓</span>
+                <span><strong>基础变量与数据类型</strong>（如 <code>unsigned char</code>、<code>int</code>）</span>
+              </li>
+              <li class="syntax-focus-item" data-syntax-focus="array">
+                <span class="syntax-scope-icon syntax-scope-icon--ok" aria-hidden="true">✓</span>
+                <span><strong>一维数组</strong>（用于存储采集数据与数码管显示缓存）</span>
+              </li>
+              <li class="syntax-focus-item" data-syntax-focus="cond">
+                <span class="syntax-scope-icon syntax-scope-icon--ok" aria-hidden="true">✓</span>
+                <span><strong><code>if / else</code> 条件判断</strong>（实现阈值比较与状态切换）</span>
+              </li>
+              <li class="syntax-focus-item" data-syntax-focus="loop">
+                <span class="syntax-scope-icon syntax-scope-icon--ok" aria-hidden="true">✓</span>
+                <span><strong><code>for / while</code> 循环与基础函数调用</strong>（主循环调度与模块封装）</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 2: Interactive Stacked Code Comparison (Top vs Bottom) -->
+        <div class="sec06-compare-shell reveal">
+          <div class="sec06-sim-bar">
+            <div class="sec06-sim-bar__info">
+              <span class="sec06-sim-dot"></span>
+              <span>交互逻辑演示：拖动或切换环境温度，实时观察两端代码执行结果</span>
+            </div>
+            <div class="sec06-sim-controls">
+              <button type="button" class="sec06-preset-btn" data-temp-preset="22">22℃（正常）</button>
+              <button type="button" class="sec06-preset-btn is-active" data-temp-preset="28">28℃（超温触发）</button>
+              <label class="sec06-slider-wrap" for="sec06TempSlider">
+                <span>当前温度</span>
+                <input id="sec06TempSlider" type="range" min="18" max="35" value="28" />
+                <strong id="sec06TempReadout">28℃</strong>
+              </label>
+            </div>
+          </div>
+
+          <div class="code-compare code-compare--stacked" id="sec06CodeCompare">
+            <!-- Top Window: Standard C -->
+            <div class="code-window code-window--elevated" data-spotlight>
+              <div class="code-window__bar">
+                <div class="code-window__bar-left">
+                  <div class="code-window__dots"><span></span><span></span><span></span></div>
+                  <span>通用 C 语言程序（控制台输出）</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="code-window__tag">逻辑层相同</span>
+                  <span class="code-window__lang">C99</span>
+                </div>
+              </div>
+              <pre class="code-pre"><code><span class="tok-kw">#include</span> &lt;stdio.h&gt;
+
+<span class="tok-type">int</span> <span class="tok-fn">main</span>(<span class="tok-kw">void</span>) {
+    <span class="tok-type">int</span> temp = <span class="tok-num" id="codeStdTemp">28</span>;
+    <span class="tok-kw">if</span> (temp &gt; <span class="tok-num">25</span>) {
+        <span class="tok-hi" id="codeStdBranch">printf("Temp High!\n");</span>
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre>
+              <div class="code-runtime-bar" id="stdRuntimeBar">
+                <span class="code-runtime-bar__label">控制台输出</span>
+                <code class="code-runtime-bar__val" id="stdRuntimeText">&gt; Temp High!</code>
+              </div>
+            </div>
+
+            <!-- Animated Bridge Between Top & Bottom Windows -->
+            <div class="code-bridge-connector" aria-hidden="true">
+              <div class="code-bridge-connector__line">
+                <span class="code-bridge-connector__pulse"></span>
+              </div>
+              <span class="code-bridge-connector__pill">
+                相同 <code>if (temp &gt; 25)</code> 判断语法 · 执行结果从屏幕文字转化为硬件动作
+              </span>
+            </div>
+
+            <!-- Bottom Window: MCU C -->
+            <div class="code-window code-window--elevated code-window--mcu" data-spotlight>
+              <div class="code-window__bar">
+                <div class="code-window__bar-left">
+                  <div class="code-window__dots"><span></span><span></span><span></span></div>
+                  <span>单片机 C 语言程序（外设控制）</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="code-window__tag code-window__tag--ice">硬件实物响应</span>
+                  <span class="code-window__lang">C51</span>
+                </div>
+              </div>
+              <pre class="code-pre"><code><span class="tok-kw">#include</span> &lt;STC15F2K60S2.H&gt;
+
+<span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-kw">void</span>) {
+    <span class="tok-type">unsigned char</span> temp = Read_Temp(); <span class="tok-cmt">// 当前采集值：<span id="codeMcuTemp">28</span>℃</span>
+    <span class="tok-kw">if</span> (temp &gt; <span class="tok-num">25</span>) {
+        <span class="tok-hi" id="codeMcuBranch">LED_On(1); Buzzer_Beep();</span> <span class="tok-cmt">// 点亮1号指示灯并触发蜂鸣器提示</span>
+    }
+    <span class="tok-kw">while</span> (<span class="tok-num">1</span>);
+}</code></pre>
+              <div class="code-runtime-bar code-runtime-bar--hw is-triggered" id="mcuRuntimeBar">
+                <span class="code-runtime-bar__label">板载外设状态</span>
+                <div class="hw-indicators">
+                  <span class="hw-led-chip" id="hwLedChip">
+                    <i class="hw-led-dot"></i>
+                    <span id="hwLedText">LED1 点亮</span>
+                  </span>
+                  <span class="hw-buzzer-chip" id="hwBuzzerChip">
+                    <i class="hw-buzzer-wave"></i>
+                    <span id="hwBuzzerText">蜂鸣器提示音</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3: Modular Thinking Interactive Workbench -->
+        <div class="sec06-modular-wrap reveal">
+          <div class="sec06-modular-head">
+            <div>
+              <h3 style="font-size:1.45rem;margin-bottom:6px;letter-spacing:-0.015em;">模块化思维：按功能拆分子模块，清晰易维护</h3>
+              <p style="font-size:0.95rem;color:var(--text-dark-secondary);">
+                将不同外设的控制逻辑拆分到独立模块中，主程序按需调用。点击下方模块节点或左侧文件切换查看精简代码：
+              </p>
+            </div>
+
+            <!-- Interactive Call-Topology Pill Bar -->
+            <div class="mod-topology" id="modTopology" role="group" aria-label="模块调用拓扑">
+              <button type="button" class="mod-topo-node" data-mod-target="main">main.c</button>
+              <span class="mod-topo-arrow" aria-hidden="true">调用 ➔</span>
+              <button type="button" class="mod-topo-node is-active" data-mod-target="led">LED.c</button>
+              <button type="button" class="mod-topo-node" data-mod-target="key">Key.c</button>
+              <button type="button" class="mod-topo-node" data-mod-target="display">Display.c</button>
+            </div>
+          </div>
+
+          <div class="ide-split ide-split--enhanced">
+            <div class="ide-sidebar" id="cModuleTabs">
+              <div class="ide-sidebar__glider" id="cModuleGlider" aria-hidden="true"></div>
+              <button class="module-tab is-active" data-mod="led" type="button">
+                <div class="module-tab__row">
+                  <strong>LED.c</strong>
+                  <span class="module-tab__ext">输出控制</span>
+                </div>
+                <span>灯光控制模块</span>
+              </button>
+              <button class="module-tab" data-mod="key" type="button">
+                <div class="module-tab__row">
+                  <strong>Key.c</strong>
+                  <span class="module-tab__ext">输入采集</span>
+                </div>
+                <span>按键检测模块</span>
+              </button>
+              <button class="module-tab" data-mod="display" type="button">
+                <div class="module-tab__row">
+                  <strong>Display.c</strong>
+                  <span class="module-tab__ext">数值刷新</span>
+                </div>
+                <span>数码管显示模块</span>
+              </button>
+              <button class="module-tab" data-mod="main" type="button">
+                <div class="module-tab__row">
+                  <strong>main.c</strong>
+                  <span class="module-tab__ext">主循环</span>
+                </div>
+                <span>组织整体程序调度</span>
+              </button>
+            </div>
+
+            <div class="code-window code-window--elevated" data-spotlight>
+              <div class="code-window__bar">
+                <div class="code-window__bar-left">
+                  <div class="code-window__dots"><span></span><span></span><span></span></div>
+                  <span id="cModTitle" style="color:#f5f5f7;font-weight:600;">LED.c — 灯光控制模块</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span style="color:var(--accent-ice);" id="cModDesc">通过一维数组直接记录指定编号 LED 的亮灭状态</span>
+                  <button type="button" class="code-copy-btn" id="cModCopyBtn" title="复制当前代码">复制代码</button>
+                </div>
+              </div>
+              <pre class="code-pre code-pre--numbered"><code id="cModCode"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 07｜电脑上需要安装什么软件？
+         =================================================================== -->
+    <section id="sec-07" class="section section--warm" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 07 · 开发环境 <span class="section-eyebrow__en">/ TOOLCHAIN</span></span>
+          <h2 class="section-title">电脑上需要安装什么软件？</h2>
+          <p class="section-lead">
+            只需两款核心工具：<strong>Keil uVision</strong> 负责写代码与编译，<strong>STC-ISP</strong> 负责将程序下载进单片机。
+          </p>
+        </div>
+
+        <div class="software-toolbar reveal">
+          <div class="software-switcher">
+            <button class="software-tab is-active" data-sw="keil" type="button">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="12" fill="#1e5622" stroke="#2f7a34" stroke-width="2" />
+                <polygon points="10,11 54,11 32,53" fill="#ffffff" />
+                <text x="32" y="34" text-anchor="middle" fill="#1e5622" font-size="25" font-weight="800" font-family="sans-serif">μ</text>
+                <text x="48" y="54" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="sans-serif">5</text>
+              </svg>
+              <span>Keil uVision</span>
+            </button>
+            <button class="software-tab" data-sw="stclsp" type="button">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                <path d="M10 14 H36 L48 26 V50" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 23 H32 L41 32 V50" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 32 H28 L34 38 V50" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 42 H22 L26 46 V52" fill="none" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 49 H18 L20 52" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>STC-ISP</span>
+            </button>
+          </div>
+
+          <div class="software-handshake">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="12" fill="#1e5622" />
+              <polygon points="10,11 54,11 32,53" fill="#ffffff" />
+              <text x="32" y="34" text-anchor="middle" fill="#1e5622" font-size="25" font-weight="800" font-family="sans-serif">μ</text>
+              <text x="48" y="54" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="sans-serif">5</text>
+            </svg>
+            <span>编写·编译</span>
+            <span style="color:var(--accent-blue);">─ .HEX ─▶</span>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+              <path d="M10 14 H36 L48 26 V50" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M10 23 H32 L41 32 V50" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M10 32 H28 L34 38 V50" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M10 42 H22 L26 46 V52" fill="none" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>下载到单片机</span>
+          </div>
+        </div>
+
+        <div class="software-stage reveal">
+          <div class="software-mockup">
+            <div class="software-mockup__chrome">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span id="swChromeIcon" style="display:inline-flex;width:20px;height:20px;"></span>
+                <span id="swWindowTitle">Keil uVision5 — Project: Lanqiao_Demo.uvproj</span>
+              </div>
+              <span style="color:var(--accent-ice);" id="swBadge">写代码 · 编工程 · 生成HEX</span>
+            </div>
+            <div id="swVisualBody" style="font-family:var(--font-mono);font-size:0.88rem;line-height:1.7;"></div>
+          </div>
+
+          <div>
+            <div class="software-header-brand">
+              <div class="software-app-icon" id="swIconHost"></div>
+              <div>
+                <h3 style="font-size:1.75rem;font-weight:700;line-height:1.15;" id="swName">Keil uVision</h3>
+                <p style="color:var(--accent-blue);font-weight:600;margin-top:4px;" id="swRole">程序编写与编译环境（IDE）</p>
+              </div>
+            </div>
+            <ul class="software-features" id="swFeatures"></ul>
+            <div class="notice-box" id="swNote"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 08｜什么是烧录？
+         =================================================================== -->
+    <section id="sec-08" class="section section--ice" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 08 · 从代码到硬件执行 <span class="section-eyebrow__en">/ FLASHING PIPELINE</span></span>
+          <h2 class="section-title">什么是烧录？</h2>
+          <p class="section-lead">
+            烧录就是把已经编译好的程序（<strong>HEX 文件</strong>）写入单片机芯片内部，使其上电即可自动运行。
+          </p>
+        </div>
+
+        <!-- Connected Bus Execution Pipeline -->
+        <div class="bus-pipeline reveal">
+          <div class="bus-track" id="flashFlow">
+            <div class="bus-track__rail"><div class="bus-track__rail-fill" id="busRailFill"></div></div>
+          </div>
+        </div>
+
+        <div class="bus-detail-stage reveal">
+          <div class="flash-detail-panel">
+            <div>
+              <span style="font-size:0.78rem;font-weight:700;color:var(--accent-blue);" id="flashStepLabel">STEP 03 · 核心桥梁</span>
+              <h3 style="font-size:1.375rem;margin:6px 0 8px;" id="flashStepTitle">生成HEX文件</h3>
+              <p style="color:var(--text-light-secondary);font-size:0.96rem;" id="flashStepDetail"></p>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <button class="btn-primary" id="simulateFlashBtn" type="button">模拟一次完整烧录</button>
+              <span id="flashStatusText" style="font-size:0.9rem;font-weight:600;color:var(--accent-green);"></span>
+            </div>
+          </div>
+
+          <aside class="ch340-bridge-card">
+            <div>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--accent-ice);letter-spacing:0.08em;">USB TO SERIAL DRIVER</span>
+              <h3 style="font-size:1.25rem;margin:6px 0 10px;">USB 转串口驱动（如 CH340 驱动）</h3>
+              <p style="font-size:0.92rem;color:#cbd5e1;">
+                现代电脑通常只有 USB 接口，而单片机通过串口（UART）接收程序。安装 <strong>CH340 等 USB 转串口驱动</strong> 后，电脑才能识别开发板对应的 COM 端口，建立 STC-ISP 与单片机之间的烧录通道。
+              </p>
+            </div>
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);font-size:0.82rem;color:#93c5fd;">
+              电脑 USB ──[ CH340 驱动 ]──▶ 开发板串口 ──▶ 写入芯片 Flash
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 09｜比赛形式与试卷结构
+         =================================================================== -->
+    <section id="sec-09" class="section section--light" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 09 · 赛制解析与分值构成 <span class="section-eyebrow__en">/ EXAM STRUCTURE</span></span>
+          <h2 class="section-title">比赛形式与试卷结构</h2>
+          <p class="section-lead">
+            满分 <strong>100 分</strong>，真正决定获奖高度的是占比 <strong>85%</strong> 的综合程序设计大题。
+          </p>
+        </div>
+
+        <!-- Top Strip: Exam Environment + Static 5-Hour Clock Visual -->
+        <div class="exam-top-strip reveal">
+          <div class="exam-env-bar">
+            <div class="exam-env-item">
+              <div class="exam-env-item__k">竞赛形式</div>
+              <div class="exam-env-item__v">个人竞赛</div>
+              <p style="font-size:0.85rem;color:var(--text-light-secondary);">独立完成分析、编码与调试</p>
+            </div>
+            <div class="exam-env-item">
+              <div class="exam-env-item__k">考试环境</div>
+              <div class="exam-env-item__v">线下断网闭卷</div>
+              <p style="font-size:0.85rem;color:var(--text-light-secondary);">仅使用考场本地开发工具</p>
+            </div>
+            <div class="exam-env-item">
+              <div class="exam-env-item__k">考位配置</div>
+              <div class="exam-env-item__v">一人一板一电脑</div>
+              <p style="font-size:0.85rem;color:var(--text-light-secondary);">配备一套竞赛开发板与电脑</p>
+            </div>
+          </div>
+
+          <div class="exam-clock-card" aria-label="往届参考考试时长5小时">
+            <svg class="exam-clock-dial" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="rgba(100,210,255,0.22)" stroke-width="4" />
+              <circle cx="32" cy="32" r="28" stroke="#64D2FF" stroke-width="4" stroke-dasharray="175.9" stroke-dashoffset="44" stroke-linecap="round" transform="rotate(-90 32 32)" />
+              <path d="M32 16V32L42 38" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <div style="font-size:0.75rem;letter-spacing:0.08em;color:var(--accent-ice);font-weight:600;">EXAM DURATION · 往届参考</div>
+              <div style="font-size:1.75rem;font-weight:800;line-height:1.15;margin:2px 0;">
+                <span data-count-to="5">5</span> 小时
+              </div>
+              <div style="font-size:0.8125rem;color:#a8c7ea;">连续编程与硬件调试时间</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score Split: 15 Points vs 85 Points (Visual Focus) -->
+        <div class="exam-score-split reveal">
+          <div class="exam-score-card exam-score-card--obj">
+            <div>
+              <span style="font-size:0.78rem;font-weight:600;color:#64748b;letter-spacing:0.06em;">PART 01 · 客观选择题（10道题）</span>
+              <div style="margin:14px 0 8px;">
+                <span class="exam-score-card__num" style="color:#334155;" data-count-to="15">15</span>
+                <span class="exam-score-card__unit" style="color:#64748b;">分（15%）</span>
+              </div>
+              <p style="font-size:0.9375rem;color:var(--text-light-secondary);">
+                共 <strong>10 道客观选择题</strong>，主要考查单片机基础常识、数字电路与模拟电路基本概念。
+              </p>
+            </div>
+            <div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(0,0,0,0.06);font-size:0.85rem;color:#64748b;">
+              基础必拿分 · 夯实硬件常识
+            </div>
+          </div>
+
+          <div class="exam-score-card exam-score-card--prog">
+            <div>
+              <span style="font-size:0.78rem;font-weight:700;color:var(--accent-blue);letter-spacing:0.06em;">PART 02 · 综合程序设计大题（1道综合题 · 核心得分点）</span>
+              <div style="margin:14px 0 8px;">
+                <span class="exam-score-card__num text-gradient-dark-blue" data-count-to="85">85</span>
+                <span class="exam-score-card__unit" style="color:var(--accent-blue);">分（85%）</span>
+              </div>
+              <p style="font-size:1rem;color:var(--text-light-primary);">
+                共 <strong>1 道综合程序设计大题</strong>，重点考查<strong>多模块协同、程序编写、功能实现与现场硬件调试</strong>。
+              </p>
+            </div>
+            <div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(0,113,227,0.16);font-size:0.875rem;color:var(--accent-blue);font-weight:600;">
+              ★ 备赛核心：能否拿省一、国奖，关键取决于这 85 分的综合实现度
+            </div>
+          </div>
+        </div>
+
+        <!-- 15% vs 85% Donut & Stacked Ratio Visualization -->
+        <div class="exam-ratio-visual reveal" id="examRatioVisual">
+          <div class="exam-donut-wrap">
+            <svg viewBox="0 0 150 150" width="150" height="150" aria-label="15%客观题与85%综合题环形比例图">
+              <circle cx="75" cy="75" r="56" fill="none" stroke="#e2e8f0" stroke-width="16" />
+              <!-- 85% arc (circumference = 2 * pi * 56 = 351.86, 85% = 299.08) -->
+              <circle class="exam-donut-arc" id="examProgArc" cx="75" cy="75" r="56" fill="none" stroke="#0071E3" stroke-width="16" stroke-dasharray="351.86" stroke-dashoffset="351.86" stroke-linecap="round" transform="rotate(-90 75 75)" />
+            </svg>
+            <div class="exam-donut-center">
+              <strong style="font-size:1.5rem;color:var(--accent-blue);line-height:1;">85%</strong>
+              <span style="font-size:0.75rem;color:var(--text-light-secondary);margin-top:4px;">综合题占比</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+              <strong style="font-size:1.125rem;">试卷满分 100 分构成比例（往届参考）</strong>
+              <span style="font-size:0.875rem;color:var(--text-light-secondary);">客观题 15 分 + 综合题 85 分</span>
+            </div>
+            <div class="exam-stacked-bar">
+              <div class="exam-stacked-bar__obj" id="examBarObj"></div>
+              <div class="exam-stacked-bar__prog" id="examBarProg"></div>
+            </div>
+            <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:0.875rem;">
+              <span style="display:inline-flex;align-items:center;gap:8px;"><i style="width:10px;height:10px;border-radius:3px;background:#94a3b8;display:inline-block;"></i>客观选择题：15%（10题）</span>
+              <span style="display:inline-flex;align-items:center;gap:8px;"><i style="width:10px;height:10px;border-radius:3px;background:#0071E3;display:inline-block;"></i><strong>综合程序设计大题：85%（1道综合题）</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comprehensive Problem Typical Synergy Flow -->
+        <div class="synergy-strip reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="font-size:1.2rem;">综合程序设计题常见功能协同流程</h3>
+            <span style="font-size:0.78rem;color:var(--text-light-muted);">以下为往届常见功能模块展示，非每届考试固定考点</span>
+          </div>
+          <div class="synergy-flow">
+            <div class="synergy-node"><div class="synergy-node__step">01 · 输入</div><strong>按键控制</strong><p style="font-size:0.8rem;color:var(--text-light-secondary);margin-top:4px;">切换界面与设置参数</p></div>
+            <div class="synergy-node"><div class="synergy-node__step">02 · 采集</div><strong>传感器数据采集</strong><p style="font-size:0.8rem;color:var(--text-light-secondary);margin-top:4px;">温度、时钟、电压等</p></div>
+            <div class="synergy-node"><div class="synergy-node__step">03 · 运算</div><strong>数据处理与阈值判断</strong><p style="font-size:0.8rem;color:var(--text-light-secondary);margin-top:4px;">换算对比与状态标志</p></div>
+            <div class="synergy-node"><div class="synergy-node__step">04 · 显示</div><strong>数码管显示</strong><p style="font-size:0.8rem;color:var(--text-light-secondary);margin-top:4px;">动态扫描呈现数据</p></div>
+            <div class="synergy-node"><div class="synergy-node__step">05 · 执行</div><strong>外设输出控制</strong><p style="font-size:0.8rem;color:var(--text-light-secondary);margin-top:4px;">LED、蜂鸣器、继电器</p></div>
+          </div>
+        </div>
+
+        <div class="notice-box notice-box--amber reveal" style="margin-bottom:24px;">
+          <strong>核实提醒：</strong>以上 5 小时考试时长、10 道客观题（15分）与 1 道综合程序设计题（85分）为往届单片机赛道参考结构；第十八届具体考试时长、试卷结构、客观题数量与分值比例，仍须依据当届官方正式竞赛文件核实为准。
+        </div>
+
+        <div class="exam-viewer reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+            <div>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--accent-blue);">往届参考题型结构示意（非官方真实试卷原图）</span>
+              <h3 style="font-size:1.25rem;margin-top:4px;">如何阅读一道综合程序设计题的题干？</h3>
+            </div>
+            <button class="board-chip is-active" id="toggleExamHighlight" type="button">高亮题目核心要求</button>
+          </div>
+          <div style="background:var(--bg-light-alt);padding:20px;border-radius:14px;font-size:0.95rem;line-height:1.8;" id="examPromptSample">
+            <p><strong>【往届参考任务要求示例】</strong>设计一个环境监测与控制装置：</p>
+            <p>1. <span class="exam-hl">界面切换</span>：通过独立按键 S4 在“温度显示界面”与“参数设置界面”之间循环切换。</p>
+            <p>2. <span class="exam-hl">数据采集与显示</span>：实时读取温度传感器数值，并通过数码管以“xx.x”格式稳定刷新显示。</p>
+            <p>3. <span class="exam-hl">阈值判断与控制</span>：当实时温度高于设定上限时，吸合继电器并点亮对应状态指示灯。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 10｜考场流程与训练工具
+         =================================================================== -->
+    <section id="sec-10" class="section section--gray" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 10 · 实战流程与训练工具 <span class="section-eyebrow__en">/ WORKFLOW &amp; 4T</span></span>
+          <h2 class="section-title">考场流程与训练工具</h2>
+          <p class="section-lead">规范的考场六步操作流程，配合日常高效率训练平台，才能把平时的代码能力稳定转化为考场得分。</p>
+        </div>
+
+        <!-- Horizontal Connected 6-Step Process Rail -->
+        <div class="process-rail reveal">
+          <div class="exam-step"><div class="exam-step__num">01</div><strong>阅读题目</strong><p style="font-size:0.82rem;color:var(--text-light-secondary);margin-top:6px;">通读硬件引脚与功能指标</p></div>
+          <div class="exam-step"><div class="exam-step__num">02</div><strong>分析需求</strong><p style="font-size:0.82rem;color:var(--text-light-secondary);margin-top:6px;">拆解界面、按键与控制逻辑</p></div>
+          <div class="exam-step"><div class="exam-step__num">03</div><strong>编写程序</strong><p style="font-size:0.82rem;color:var(--text-light-secondary);margin-top:6px;">分模块编写C语言代码</p></div>
+          <div class="exam-step"><div class="exam-step__num">04</div><strong>编译生成HEX</strong><p style="font-size:0.82rem;color:var(--text-light-secondary);margin-top:6px;">确保0 Error并输出HEX</p></div>
+          <div class="exam-step"><div class="exam-step__num">05</div><strong>下载调试</strong><p style="font-size:0.82rem;color:var(--text-light-secondary);margin-top:6px;">烧录到板卡逐项实测现象</p></div>
+          <div class="exam-step"><div class="exam-step__num">06</div><strong>按要求提交</strong><p style="font-size:0.82rem;color:var(--text-light-secondary);margin-top:6px;">核对命名与提交HEX文件</p></div>
+        </div>
+
+        <div class="notice-box notice-box--amber reveal" style="margin-bottom:28px;">
+          <strong>核心警示：编译成功 ≠ 程序运行正确！</strong><br />
+          Keil 显示 “0 Error(s)” 仅代表语法没有写错；数码管是否闪烁、按键是否灵敏、阈值控制是否准确，必须烧录到开发板上肉眼实测与反复调试。
+        </div>
+
+        <!-- Vertical Split 4T Platform Feature Stage -->
+        <div class="fourt-stage reveal">
+          <div class="fourt-main">
+            <span style="font-size:0.75rem;font-weight:700;color:var(--accent-blue);letter-spacing:0.06em;">DAILY TRAINING PLATFORM</span>
+            <h3 style="font-size:1.6rem;margin:6px 0 8px;">4T 训练平台</h3>
+            <p style="color:var(--text-light-secondary);">在日常零基础入门与专项刷题阶段，4T 平台提供了系统的辅助训练支持：</p>
+            <div class="fourt-grid">
+              <div class="fourt-feat"><strong>竞赛资料学习</strong><p style="font-size:0.85rem;color:var(--text-light-secondary);margin-top:4px;">梳理基础原理与常见外设知识要点</p></div>
+              <div class="fourt-feat"><strong>模块代码参考</strong><p style="font-size:0.85rem;color:var(--text-light-secondary);margin-top:4px;">对照典型底层驱动写法，规范代码结构</p></div>
+              <div class="fourt-feat"><strong>模拟题训练</strong><p style="font-size:0.85rem;color:var(--text-light-secondary);margin-top:4px;">贴近真题难度的综合模拟与专题训练</p></div>
+              <div class="fourt-feat"><strong>在线练习评测</strong><p style="font-size:0.85rem;color:var(--text-light-secondary);margin-top:4px;">支持日常部分在线练习与功能自测</p></div>
+            </div>
+          </div>
+
+          <aside class="fourt-aside">
+            <div>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--accent-ice);letter-spacing:0.08em;">OBJECTIVE POSITIONING</span>
+              <h4 style="font-size:1.3rem;margin:8px 0 12px;">客观定位说明</h4>
+              <p style="font-size:0.95rem;color:#cbd5e1;">
+                4T 平台是日常备赛阶段非常高效的<strong>训练与评测工具</strong>，但<strong>并非蓝桥杯官方统一评分系统</strong>。
+              </p>
+            </div>
+            <div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.14);font-size:0.85rem;color:#93c5fd;">
+              正式竞赛的评分规则、文件命名与提交方式，一律以官方考场正式要求为准。
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 11｜全年备赛时间线
+         =================================================================== -->
+    <section id="sec-11" class="section section--warm" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SECTION 11 · 全年备赛路线图 <span class="section-eyebrow__en">/ ANNUAL ROADMAP</span></span>
+          <h2 class="section-title">全年备赛时间线</h2>
+          <p class="section-lead">
+            从 10 月起步到次年 6 月总决赛，清晰区分<strong>报名时间、日常备赛阶段、4月中上旬省赛与 6月上旬国赛</strong>（具体日期以当届官方通知为准）。
+          </p>
+        </div>
+
+        <div class="roadmap-legend reveal">
+          <span class="roadmap-legend__item"><i class="roadmap-legend__dot" style="background:#94a3b8;"></i>10—12月：官网注册报名 + 基础起步</span>
+          <span class="roadmap-legend__item"><i class="roadmap-legend__dot" style="background:#60a5fa;"></i>1—3月：日常备赛（外设 / 联动 / 真题）</span>
+          <span class="roadmap-legend__item" style="border-color:rgba(0,113,227,0.35);color:var(--accent-blue);"><i class="roadmap-legend__dot" style="background:#0071e3;"></i>4月中上旬：省级选拔赛</span>
+          <span class="roadmap-legend__item" style="border-color:rgba(124,58,237,0.35);color:#6d28d9;"><i class="roadmap-legend__dot" style="background:#7c3aed;"></i>6月上旬：全国总决赛</span>
+        </div>
+
+        <div class="roadmap-track-wrap reveal">
+          <div class="roadmap-track-line" aria-hidden="true"></div>
+          <div class="roadmap-track" id="timelineTrack"></div>
+        </div>
+
+        <div class="timeline-detail reveal" id="timelineDetail">
+          <div>
+            <span style="font-size:0.8125rem;font-weight:700;color:var(--accent-blue);" id="tlTag">官网注册报名 · 建立硬件手感</span>
+            <h3 style="font-size:1.625rem;margin:6px 0 14px;" id="tlTitle">10—12月｜起步期</h3>
+            <ul class="software-features" id="tlTasks" style="margin:0;"></ul>
+          </div>
+          <div style="background:var(--bg-light-alt);border-radius:16px;padding:24px;border:1px solid var(--border-light);align-self:center;">
+            <span style="font-size:0.75rem;font-weight:700;color:var(--accent-blue);">阶段预期成果</span>
+            <p style="font-size:1.0625rem;margin-top:8px;font-weight:600;" id="tlOutcome"></p>
+            <p style="font-size:0.85rem;color:var(--text-light-muted);margin-top:14px;">提示：具体报名截止日、省赛及国赛准确日期，请以当届蓝桥杯官网及学院正式竞赛通知为准。</p>
+          </div>
+        </div>
+
+        <div class="closing-banner reveal">
+          <div>
+            <span style="font-size:0.75rem;letter-spacing:0.1em;color:var(--accent-ice);font-weight:600;">NEXT STEP · 开启实战</span>
+            <h3 style="font-size:1.45rem;margin-top:4px;">下一节课：配置开发环境，点亮第一颗 LED</h3>
+            <p style="font-size:0.95rem;color:#cbd5e1;margin-top:4px;">从第一行 C 语言硬件控制代码出发，按全年备赛路线稳步迈向省赛与国赛。</p>
+          </div>
+          <a href="#sec-07" class="btn-primary">回顾开发软件配置 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Classroom Annotation Canvas Overlay -->
+  <canvas id="annoCanvas" class="anno-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Classroom Annotation Toolbar -->
+  <div class="anno-toolbar" id="annoToolbar" aria-hidden="true" role="toolbar" aria-label="屏幕标注工具栏">
+    <div class="anno-toolbar__group">
+      <button class="anno-tool-btn is-active" data-anno-tool="pen" type="button" title="钢笔">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>钢笔</span>
+      </button>
+      <button class="anno-tool-btn" data-anno-tool="highlighter" type="button" title="荧光笔（半透明高亮）">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+        <span>荧光笔</span>
+      </button>
+      <button class="anno-tool-btn" data-anno-tool="vanish" type="button" title="瞬间笔（绘制后约2.5秒自动消失）">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+        <span>瞬间笔</span>
+      </button>
+      <button class="anno-tool-btn" data-anno-tool="eraser" type="button" title="橡皮擦">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+        <span>橡皮擦</span>
+      </button>
+    </div>
+
+    <span class="anno-toolbar__sep" aria-hidden="true"></span>
+
+    <div class="anno-toolbar__group anno-colors" role="group" aria-label="画笔颜色">
+      <button class="anno-color is-active" data-anno-color="#ff3b30" style="background:#ff3b30;" type="button" aria-label="红色"></button>
+      <button class="anno-color" data-anno-color="#ff9f0a" style="background:#ff9f0a;" type="button" aria-label="橙色"></button>
+      <button class="anno-color" data-anno-color="#facc15" style="background:#facc15;" type="button" aria-label="荧光黄"></button>
+      <button class="anno-color" data-anno-color="#30d158" style="background:#30d158;" type="button" aria-label="绿色"></button>
+      <button class="anno-color" data-anno-color="#2997ff" style="background:#2997ff;" type="button" aria-label="蓝色"></button>
+      <button class="anno-color" data-anno-color="#a855f7" style="background:#a855f7;" type="button" aria-label="紫色"></button>
+      <button class="anno-color" data-anno-color="#ffffff" style="background:#ffffff;" type="button" aria-label="白色"></button>
+      <button class="anno-color" data-anno-color="#1d1d1f" style="background:#1d1d1f;" type="button" aria-label="黑色"></button>
+    </div>
+
+    <span class="anno-toolbar__sep" aria-hidden="true"></span>
+
+    <div class="anno-toolbar__group anno-sizes" role="group" aria-label="笔触粗细">
+      <button class="anno-size-pill" data-anno-size="3" type="button">细</button>
+      <button class="anno-size-pill is-active" data-anno-size="5" type="button">中</button>
+      <button class="anno-size-pill" data-anno-size="12" type="button">粗</button>
+      <input class="anno-size-slider" id="annoSizeRange" type="range" min="2" max="24" value="5" aria-label="自定义笔触粗细" />
+      <span class="anno-size-dot-wrap" title="当前粗细">
+        <span class="anno-size-preview" id="annoSizePreview"></span>
+      </span>
+      <span class="anno-size-val" id="annoSizeValue">5px</span>
+    </div>
+
+    <span class="anno-toolbar__sep" aria-hidden="true"></span>
+
+    <div class="anno-toolbar__group">
+      <button class="anno-act-btn is-active" id="annoModeSwitch" type="button">标注中（点击切换浏览）</button>
+      <button class="anno-act-btn" id="annoVisibilityBtn" type="button">隐藏笔迹</button>
+      <button class="anno-act-btn" id="annoUndoBtn" type="button" title="撤销 (Ctrl+Z)">撤销</button>
+      <button class="anno-act-btn anno-act-btn--danger" id="annoClearBtn" type="button">清空</button>
+      <button class="anno-act-btn" id="annoCloseBtn" type="button" aria-label="关闭标注工具栏">✕</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/annotate.js"></script>
+</body>
+</html>
